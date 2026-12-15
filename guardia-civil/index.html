@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calcular nota examen Guardia Civil (Cabos y Guardias) con penalización (calculadora gratis)</title>
+<meta name="description" content="Calculadora gratuita de la nota del test de Guardia Civil (Cabos y Guardias): 100 preguntas, penalización por fallos y puntuación oficial. Sin registro.">
+<link rel="canonical" href="https://adripuigde.github.io/oporepaso/guardia-civil/">
+<style>
+  :root { --p:#1F3A5F; --a:#E8F0F8; --t:#1b1b1b; }
+  * { box-sizing:border-box }
+  body { font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; color:var(--t); margin:0; line-height:1.55; background:#fafbfc }
+  main { max-width:760px; margin:0 auto; padding:32px 20px 64px }
+  h1 { color:var(--p); font-size:1.8rem; line-height:1.2; margin:.2em 0 .4em }
+  h2 { color:var(--p); margin-top:2em }
+  .card { background:#fff; border:1px solid #dfe5ee; border-radius:12px; padding:20px; margin:20px 0 }
+  label { display:block; font-weight:600; margin:10px 0 4px }
+  input { width:100%; padding:10px; font-size:1rem; border:1px solid #c9d3e0; border-radius:8px }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px }
+  .res { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:12px; margin-top:18px }
+  .res div { background:var(--a); border-radius:10px; padding:12px; text-align:center }
+  .res b { display:block; font-size:1.6rem; color:var(--p) }
+  .cta { background:var(--p); color:#fff; border-radius:12px; padding:22px }
+  .cta a { display:inline-block; background:#fff; color:var(--p); font-weight:700; padding:10px 18px; border-radius:8px; text-decoration:none; margin-top:8px }
+  .ok { color:#1d6b3a; font-weight:700 } .ko { color:#9b1c1c; font-weight:700 }
+  footer { color:#666; font-size:.85rem; margin-top:48px }
+</style>
+</head>
+<body>
+<main>
+  <p><a href="https://adripuigde.github.io/oporepaso/">← Calculadora general</a></p>
+  <h1>Calcular la nota del examen de Guardia Civil (Cabos y Guardias)</h1>
+  <p>Calculadora configurada con las reglas oficiales: 100 preguntas, cada fallo resta 1/3 de acierto y la nota va sobre 100. Pon tus aciertos y fallos.</p>
+
+  <div class="card">
+    <div class="grid">
+      <div><label for="n">Preguntas</label><input id="n" type="number" min="1" value="100"></div>
+      <div><label for="a">Aciertos</label><input id="a" type="number" min="0" value=""></div>
+      <div><label for="f">Fallos</label><input id="f" type="number" min="0" value=""></div>
+    </div>
+    <div class="res">
+      <div>En blanco<b id="rb">–</b></div>
+      <div>Netas<b id="rn">–</b></div>
+      <div>Nota /100<b id="rm">–</b></div>
+    </div>
+    <p id="verdict"></p>
+  </div>
+
+  <h2>Cómo se corrige el examen</h2>
+  <p>La prueba de conocimientos tiene 100 preguntas con 4 opciones (más 5 de reserva). La nota es Aciertos − Errores/3, sobre 100 puntos, y hace falta un mínimo de 50 para aprobar. Las preguntas en blanco no penalizan. Ortografía y gramática son pruebas de apto/no apto: con 6 o más errores quedas eliminado.</p>
+  <p>Nota mínima: <b>50</b> sobre 100.</p>
+  <p>Fuente: <a href="https://www.interior.gob.es/opencms/es/servicios-al-ciudadano/empleo-publico/oposiciones/cuerpo-de-la-guardia-civil/escala-de-cabos-y-guardias/pruebas-de-seleccion/" rel="nofollow">Ministerio del Interior, pruebas de selección</a>. Comprueba siempre las bases de tu convocatoria, porque pueden cambiar.</p>
+
+  <h2>¿Conviene arriesgar en las dudosas?</h2>
+  <p>Con 4 opciones y penalización de 1/3, contestar totalmente al azar tiene esperanza cero. Si puedes descartar al menos una opción, la esperanza pasa a ser positiva y conviene arriesgar.</p>
+
+  <div class="cta">
+    <strong>Apunta cada test y deja que la hoja te diga qué temas reforzar</strong>
+    <p>OpoRepaso es una plantilla de Google Sheets y Excel. Calcula la nota neta de cada test con esta penalización, te marca en rojo tus temas flojos y cada día te dice qué temas repasar, con repetición espaciada. Pago único de 12 €.</p>
+    <a href="https://adripuigde.gumroad.com/l/oporepaso">Ver OpoRepaso</a>
+  </div>
+
+  <footer>Herramienta gratuita e independiente. No está vinculada a ningún organismo público ni academia.</footer>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const K = 3, MAX = 100, MIN = 50;
+const fmt = x => x.toLocaleString('es-ES', {maximumFractionDigits: 2});
+function calc() {
+  const n = +$('n').value || 0, a = +$('a').value || 0, f = +$('f').value || 0;
+  if (!$('a').value && !$('f').value) return;
+  const netas = a - f / K, pos = Math.max(0, netas), nota = n ? pos / n * MAX : 0;
+  $('rb').textContent = fmt(Math.max(0, n - a - f));
+  $('rn').textContent = fmt(netas);
+  $('rm').textContent = fmt(nota);
+  const v = $('verdict');
+  if (a + f > n) { v.className = 'ko'; v.textContent = 'Aciertos + fallos no puede superar el número de preguntas.'; return; }
+  if (MIN >= 0) { v.className = nota >= MIN ? 'ok' : 'ko'; v.textContent = nota >= MIN ? 'Superas la nota mínima de ' + fmt(MIN) + '.' : 'Por debajo de la nota mínima de ' + fmt(MIN) + '.'; }
+}
+['n','a','f'].forEach(id => $(id).addEventListener('input', calc));
+</script>
+</body>
+</html>
