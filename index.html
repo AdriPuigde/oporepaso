@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de nota de test de oposiciones con penalización (gratis)</title>
+<meta name="description" content="Calcula tu nota neta en un test de oposiciones con penalización por fallos (1/3, 1/4 o sin penalización). Gratis, sin registro.">
+<style>
+  :root { --p:#1F3A5F; --a:#E8F0F8; --t:#1b1b1b; }
+  * { box-sizing:border-box }
+  body { font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; color:var(--t); margin:0; line-height:1.55; background:#fafbfc }
+  main { max-width:760px; margin:0 auto; padding:32px 20px 64px }
+  h1 { color:var(--p); font-size:1.9rem; line-height:1.2; margin:.2em 0 .4em }
+  h2 { color:var(--p); margin-top:2em }
+  .card { background:#fff; border:1px solid #dfe5ee; border-radius:12px; padding:20px; margin:20px 0 }
+  label { display:block; font-weight:600; margin:10px 0 4px }
+  input, select { width:100%; padding:10px; font-size:1rem; border:1px solid #c9d3e0; border-radius:8px }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px }
+  .res { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:12px; margin-top:18px }
+  .res div { background:var(--a); border-radius:10px; padding:12px; text-align:center }
+  .res b { display:block; font-size:1.6rem; color:var(--p) }
+  .cta { background:var(--p); color:#fff; border-radius:12px; padding:22px }
+  .cta a { display:inline-block; background:#fff; color:var(--p); font-weight:700; padding:10px 18px; border-radius:8px; text-decoration:none; margin-top:8px }
+  code { background:#eef2f7; padding:1px 5px; border-radius:4px }
+  footer { color:#666; font-size:.85rem; margin-top:48px }
+</style>
+</head>
+<body>
+<main>
+  <h1>Calculadora de nota de test de oposiciones con penalización</h1>
+  <p>Introduce tus aciertos y fallos y elige cuánto resta cada fallo. La calculadora te da las respuestas netas y la nota sobre 10 y sobre la puntuación máxima del ejercicio.</p>
+
+  <div class="card">
+    <div class="grid">
+      <div><label for="n">Nº de preguntas</label><input id="n" type="number" min="1" value="100"></div>
+      <div><label for="a">Aciertos</label><input id="a" type="number" min="0" value="70"></div>
+      <div><label for="f">Fallos</label><input id="f" type="number" min="0" value="20"></div>
+      <div><label for="p">Penalización por fallo</label>
+        <select id="p">
+          <option value="3">1/3 (3 fallos restan 1 acierto)</option>
+          <option value="4">1/4 (4 fallos restan 1 acierto)</option>
+          <option value="2">1/2 (2 fallos restan 1 acierto)</option>
+          <option value="1">1 (cada fallo resta 1 acierto)</option>
+          <option value="0">Sin penalización</option>
+        </select></div>
+      <div><label for="m">Puntuación máxima del ejercicio</label><input id="m" type="number" min="1" value="10"></div>
+    </div>
+    <div class="res">
+      <div>En blanco<b id="rb">10</b></div>
+      <div>Netas<b id="rn">63,33</b></div>
+      <div>Nota /10<b id="r10">6,33</b></div>
+      <div>Nota /máx.<b id="rm">6,33</b></div>
+    </div>
+    <p id="warn" style="color:#9b1c1c;display:none">Aciertos + fallos no puede superar el nº de preguntas.</p>
+  </div>
+
+  <h2>Cómo se calcula</h2>
+  <p>La fórmula general es <code>Netas = Aciertos − Fallos ÷ k</code>, donde <em>k</em> es el número de fallos que anulan un acierto. Las preguntas en blanco no suman ni restan. Después, <code>Nota = Netas ÷ Preguntas × Puntuación máxima</code>. Si las netas salen negativas, se cuenta un 0.</p>
+  <p>La penalización exacta la fija cada convocatoria en sus bases. Revisa siempre el BOE o el boletín autonómico de tu oposición.</p>
+
+  <h2>¿Merece la pena arriesgar?</h2>
+  <p>Con una penalización de 1/3 y 4 opciones de respuesta, si puedes descartar al menos una opción, contestar al azar entre las restantes tiene esperanza positiva. Si no puedes descartar ninguna, la esperanza de contestar es exactamente cero, así que arriesgar solo añade varianza.</p>
+
+  <div class="cta">
+    <strong>¿Quieres que esto se haga solo con todos tus tests?</strong>
+    <p>OpoRepaso es una plantilla de Google Sheets y Excel que registra cada test, calcula tu nota neta y marca en rojo los temas que tienes que reforzar. También te dice cada día qué temas te toca repasar, con repetición espaciada.</p>
+    <a id="buy" href="#">Ver OpoRepaso</a>
+  </div>
+
+  <footer>Herramienta gratuita e independiente. No está vinculada a ningún organismo público ni academia.</footer>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const fmt = x => x.toLocaleString('es-ES', {maximumFractionDigits: 2});
+function calc() {
+  const n = +$('n').value || 0, a = +$('a').value || 0, f = +$('f').value || 0, k = +$('p').value, m = +$('m').value || 10;
+  $('warn').style.display = (a + f > n) ? 'block' : 'none';
+  const netas = a - (k ? f / k : 0);
+  const pos = Math.max(0, netas);
+  $('rb').textContent = fmt(Math.max(0, n - a - f));
+  $('rn').textContent = fmt(netas);
+  $('r10').textContent = n ? fmt(pos / n * 10) : '–';
+  $('rm').textContent = n ? fmt(pos / n * m) : '–';
+}
+['n','a','f','p','m'].forEach(id => $(id).addEventListener('input', calc));
+calc();
+</script>
+</body>
+</html>
