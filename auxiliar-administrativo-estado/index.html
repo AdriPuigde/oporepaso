@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Calcular nota examen Auxiliar Administrativo del Estado (C2) con penalización (calculadora gratis)</title>
-<meta name="description" content="Calculadora gratuita de la nota del test de Auxiliar Administrativo del Estado (C2): 90 preguntas, penalización por fallos y puntuación oficial. Sin registro.">
+<meta name="description" content="Calculadora gratuita de la nota del test de Auxiliar Administrativo del Estado (C2): 60 preguntas, penalización por fallos y puntuación oficial. Sin registro.">
 <link rel="canonical" href="https://adripuigde.github.io/oporepaso/auxiliar-administrativo-estado/">
 <style>
   :root { --p:#1F3A5F; --a:#E8F0F8; --t:#1b1b1b; }
@@ -30,29 +30,29 @@
 <main>
   <p><a href="https://adripuigde.github.io/oporepaso/">← Calculadora general</a></p>
   <h1>Calcular la nota del examen de Auxiliar Administrativo del Estado (C2)</h1>
-  <p>Calculadora configurada con las reglas oficiales: 90 preguntas, cada fallo resta 1/4 de acierto y la nota va sobre 70. Pon tus aciertos y fallos.</p>
+  <p>Calculadora configurada con las reglas oficiales: 60 preguntas, cada fallo resta 1/3 de acierto y la nota va sobre 60. Pon tus aciertos y fallos.</p>
 
   <div class="card">
     <div class="grid">
-      <div><label for="n">Preguntas</label><input id="n" type="number" min="1" value="90"></div>
+      <div><label for="n">Preguntas</label><input id="n" type="number" min="1" value="60"></div>
       <div><label for="a">Aciertos</label><input id="a" type="number" min="0" value=""></div>
       <div><label for="f">Fallos</label><input id="f" type="number" min="0" value=""></div>
     </div>
     <div class="res">
       <div>En blanco<b id="rb">–</b></div>
       <div>Netas<b id="rn">–</b></div>
-      <div>Nota /70<b id="rm">–</b></div>
+      <div>Nota /60<b id="rm">–</b></div>
     </div>
     <p id="verdict"></p>
   </div>
 
   <h2>Cómo se corrige el examen</h2>
-  <p>El examen tiene 90 preguntas tipo test con 4 opciones (más 10 de reserva). Se puntúa de 0 a 70 puntos. Cuatro respuestas erróneas anulan una correcta (penalización de 1/4) y las preguntas en blanco no restan. La nota mínima la fija el Tribunal en cada convocatoria.</p>
+  <p>El ejercicio tiene dos partes: la primera con hasta 60 preguntas (teoría y psicotécnicos) y la segunda con hasta 50 de ofimática, cada una con 4 opciones y 5 de reserva. La puntuación directa de cada parte es Aciertos − Errores/3 y las preguntas en blanco no restan. Después cada parte se convierte a una escala de 0 a 50: la nota de corte que fija la Comisión equivale a 25 y la máxima a 50. Usa la calculadora una vez por parte (60 preguntas en la primera, 50 en la segunda).</p>
   
-  <p>Fuente: <a href="https://www.uned.es/universidad/inicio/en/dam/jcr:1b97c776-b2f2-4c7a-9940-b1d9b476ee70/hoja-instrucciones-aux-admon-c2-2026.pdf" rel="nofollow">Hoja de instrucciones del ejercicio, convocatoria 2026</a>. Comprueba siempre las bases de tu convocatoria, porque pueden cambiar.</p>
+  <p>Fuente: <a href="https://www.inap.es/documents/59312/2364148/AUX+LI+2024.pdf/b227da84-1580-0cf7-a6d4-4002dc4ea224" rel="nofollow">INAP, instrucciones del ejercicio (convocatoria 2024)</a>. Comprueba siempre las bases de tu convocatoria, porque pueden cambiar.</p>
 
   <h2>¿Conviene arriesgar en las dudosas?</h2>
-  <p>Con 4 opciones y una penalización de solo 1/4, contestar al azar tiene esperanza positiva incluso sin descartar ninguna opción (+1/16 de acierto por pregunta). Si puedes descartar una, arriesgar compensa claramente.</p>
+  <p>Con 4 opciones y penalización de 1/3, contestar totalmente al azar tiene esperanza cero. Si puedes descartar al menos una opción, la esperanza pasa a ser positiva y conviene contestar.</p>
 
   <div class="cta">
     <strong>Apunta cada test y deja que la hoja te diga qué temas reforzar</strong>
@@ -64,7 +64,7 @@
 </main>
 <script>
 const $ = id => document.getElementById(id);
-const K = 4, MAX = 70, MIN = -1;
+const K = 3, MAX = 60, MIN = -1;
 const fmt = x => x.toLocaleString('es-ES', {maximumFractionDigits: 2});
 function calc() {
   const n = +$('n').value || 0, a = +$('a').value || 0, f = +$('f').value || 0;
